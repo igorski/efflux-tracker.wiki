@@ -1,4 +1,4 @@
-# If you wish to introduce a new effects processor:
+### If you wish to introduce a new effects processor:
 
 You can. You can take inspiration from the existing FILTER, DELAY, OVERDRIVE, etc. modules and create your own. In order to make your new custom effect usable (and save-able) within the program be sure to follow the next checklist:
 
