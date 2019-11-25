@@ -25,7 +25,7 @@ window.eTiny = {
     s: function()
 };
 ```
-**l** _(load)_ : is invoked with a JSON Object which is basically the definition of an .XTK Object. It is your responsibility to fetch / create this Object outside of the Tiny Player. This method will create the _audioContext_, generate the audio events and setup the instruments and modules for playback. Boolean result / thrown Error will indicate whether the player is ready for playback.
+**l** _(load)_ : is invoked with a JSON Object which is basically the definition of an .XTK Object. It is your responsibility to fetch / create this Object outside of the Tiny Player. This method will create the _audioContext_, generate the audio events and setup the instruments and modules for playback. Boolean result / logged Error will indicate whether the player is ready for playback.
 
 **p** _(play)_  : starts playback of the song. This should be called directly after an interaction event (such as a click) as this will initialize the _audioContext_, the reason being that automatic playback is disabled on certain browsers / devices as the audio should be user initiated.
 
