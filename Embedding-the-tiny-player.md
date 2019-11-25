@@ -1,6 +1,8 @@
 The Efflux Tiny Player can be used to play back an Efflux song using a lightweight, headless JavaScript API which can be embedded in a web page or used in demos. The Tiny Player reuses the same code as the full blown Efflux application to ensure songs and instruments sound the same, have the same features and remain in sync whenever updates occur.
 
-The Tiny Player is aimed to be as small as possible and while it reuses the same code as Efflux itself, it does not include Vue nor its reactivity model. Error messages are also kept to a bare minimum. Efforts to squeeze every last byte out of the package are welcomed, but should not come at the expense of readability and maintainability of the shared code. The Webpack configuration of the Tiny Player build is located in _./webpack.config.tiny.js_.
+The Tiny Player is aimed to be as small as possible and while it reuses the same code as Efflux itself, it does not include Vue nor its reactivity model. Error messages are also kept to a bare minimum. Efforts to squeeze every last byte out of the package are welcomed, but should not come at the expense of readability and maintainability of the shared code. Keep in mind that maintainable inline Tiny Player code can be written while still being minified through the build process. Import used functions instead of entire namespaces to benefit from tree shaking. If your target environment supports it, transpilation to ES5 can be omitted, meaning no polyfills are added, greatly reducing the output file size.
+
+The Webpack configuration of the Tiny Player build is located in _./webpack.config.tiny.js_.
 
 # !! TINY PLAYER IS STILL UNDER DEVELOPMENT !!
 
@@ -25,8 +27,8 @@ window.eTiny = {
     s: function()
 };
 ```
-**l** _(load)_ : is invoked with a JSON Object which is basically the definition of an .XTK Object. It is your responsibility to fetch / create this Object outside of the Tiny Player. This method will create the _audioContext_, generate the audio events and setup the instruments and modules for playback. Boolean result / logged Error will indicate whether the player is ready for playback.
+**l** _(load)_ : is invoked with the definition of an .XTK song, either as an Object or stringified JSON. This should be called directly after a user interaction event (such as a click) as this will initialize the _audioContext_ on demand, the reason being that automatic audio playback is disabled on certain browsers / devices as the generation of noise should be user initiated. It is your responsibility to fetch / create the .XTK content outside of the Tiny Player. Apart from creating the _audioContext_, this method will generate the audio events and setup the instruments and modules for playback. Boolean result / logged Error will indicate whether the player is ready for playback. The only reason for failure would be audio playback not being supported in the environment, or given .XTK song being invalid.
 
-**p** _(play)_  : starts playback of the song. This should be called directly after an interaction event (such as a click) as this will initialize the _audioContext_, the reason being that automatic playback is disabled on certain browsers / devices as the audio should be user initiated.
+**p** _(play)_  : starts playback of the song.
 
 **s** _(stop)_ : stops playback of the song.
