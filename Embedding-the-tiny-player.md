@@ -27,6 +27,8 @@ window.eTiny = {
     l: function( xtkObject ),
     p: function(),
     s: function(),
+    on: function( eventObject ),
+    off: function( generatedEventObject ),
     a: function()
 };
 ```
@@ -35,5 +37,19 @@ window.eTiny = {
 **p** _(play)_  : starts playback of the song.
 
 **s** _(stop)_ : stops playback of the song.
+
+**on** _(noteOn)_ : plays a note for a given instrument. Returns unique event Object generated to synthesize the event (to be passed to the _off_ method to halt playback). Accepts the following Object:
+
+```
+{
+    f: number,  // frequency of note in Hz
+    i: number,  // index of instrument (defined in loaded song) to use
+    a: number,  // number of event action (defaults to 1 for 'noteOn')
+    t: number,  // number, audioContext time at which to start playback, defaults to instant playback on invocation
+    mp: Object  // Object, optional defines module parameter change   
+}
+```
+
+**off** _(noteOff)_ : stops playing note started with _on()_. Argument is the Object generated and returned by _on()_.
 
 **a** _(audioContext)_ : retrieve the generated AudioContext. This can be used in case you want to hook into the audio (for instance: to create an audio visualizer).
