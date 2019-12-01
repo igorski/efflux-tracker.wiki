@@ -4,7 +4,9 @@ The Tiny Player is aimed to be as small as possible and while it reuses the same
 
 The Webpack configuration of the Tiny Player build is located in _./webpack.config.tiny.js_.
 
-# !! TINY PLAYER IS STILL UNDER DEVELOPMENT !!
+## Tiny Player is still under development
+
+The current status of the Tiny Player is that it can load and play back songs reusing all of Efflux' audio capabilities. It is however still quite large in filesize and further optimizations will be done to minimize the total output size.
 
 ## Building the Tiny Player
 
