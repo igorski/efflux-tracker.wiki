@@ -24,7 +24,7 @@ The eTiny Object exposes the following methods:
 
 ```
 window.eTiny = {
-    l: function( xtkObject ),
+    l: function( xtkObject, optHandler ),
     p: function(),
     s: function(),
     on: function( eventObject ),
@@ -33,6 +33,8 @@ window.eTiny = {
 };
 ```
 **l** _(load)_ : is invoked with the definition of an .XTK song, either as an Object or stringified JSON. This should be called directly after a user interaction event (such as a click) as this will initialize the _audioContext_ on demand, the reason being that automatic audio playback is disabled on certain browsers / devices as the generation of noise should be user initiated. It is your responsibility to fetch / create the .XTK content outside of the Tiny Player. Apart from creating the _audioContext_, this method will generate the audio events and setup the instruments and modules for playback. Boolean result / logged Error will indicate whether the player is ready for playback. The only reason for failure would be audio playback not being supported in the environment, or given .XTK song being invalid.
+
+This method also accepts an optional secondary argument which is a function that should be invoked whenever the sequencer encounters an _external event_ instruction (defined by code _EE_). This function will be invoked and will receive an 8-bit value (_0x00_-_0xFF_ range) as its only argument. It's up to you to map this value to a meaningful action.
 
 **p** _(play)_  : starts playback of the song.
 
