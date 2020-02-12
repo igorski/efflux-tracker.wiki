@@ -22,6 +22,7 @@ Keep legacy support and backwards compatibility in mind. Basically loading songs
 
 In case your processors properties should be automatable during playback:
 
+* Define the parameters in _automatable-parameters.js_ (also add/create list of short codes)
 * Update _module-routes.js_ to apply the changes of your processor gradually (see _applyModuleParamChange()_-method)
 * Update _module-param-handler.js_ so short codes can be used when writing directly in the track editor
 * Update _module-param-editor.vue_ so the parameters can be automated in the module automation popup window
