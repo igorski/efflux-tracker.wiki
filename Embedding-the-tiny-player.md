@@ -40,6 +40,8 @@ This method also accepts an optional secondary argument _optHandler_ which is a 
 
 **s** _(stop)_ : stops playback of the song.
 
+**j** _(jump)_ : jumps to a pattern of choice. Accepts Number value (will be clamped within song pattern range)
+
 **on** _(noteOn)_ : plays a note for a given instrument. Returns unique event Object generated to synthesize the event (to be passed to the _off_ method to halt playback). Accepts the following Object:
 
 ```
