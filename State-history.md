@@ -46,3 +46,5 @@ update( propertyName, newValue ) {
 In order to prevent storing a lot of changes of the same property (for instance when dragging a slider), the storage of a new state can be deferred through a queue. This is done using the _enqueueState()_ of the _history-state-factory.js_. This is why the history state in the example above was enqueued by _propertyName_:
 
 When enqueuing a new state while there is an existing one enqueued for the same property name, the first state is updated so its redo will match that of the newest state, the undo remaining unchanged. The second state will not be added to the queue.
+
+By default the queue will be processed every second. So in the scenario of a scenario being dragged over the course of a second : only the value at the beginning (on drag start) is stored for the undo state and the last value (after 1 second has passed) is stored for the redo state.
