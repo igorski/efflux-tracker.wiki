@@ -21,8 +21,8 @@ That's why undo/redo handlers should either work on variables in a local scope, 
 ```
 update( propertyName, newValue ) {
     // cache the existing values of the property value we are about to mutate...
-    const existingValue = this.getterForExistingValue;
-    // ...and the component properties used to identify the instruments oscillator
+    const originalValue = this.getterForExistingValue;
+    // ...and the component properties used to identify the instrument and oscillator
     const { instrumentIndex, oscillatorIndex } = this;
     const store = this.$store;
     // define the method that will mutate the existing value to given newValue
@@ -32,7 +32,7 @@ update( propertyName, newValue ) {
     // now define and enqueue undo/redo handlers to reverse and redo the commit mutation
     enqueueState( propertyName, {
         undo() {
-            store.commit( "updateOscillator", { instrumentIndex, oscillatorIndex, prop, value: existingValue });
+            store.commit( "updateOscillator", { instrumentIndex, oscillatorIndex, prop, value: originalValue });
         },
         redo() {
             commit();
