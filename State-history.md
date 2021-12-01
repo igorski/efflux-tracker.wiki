@@ -3,7 +3,7 @@
 Mutations can be registered in state history (Vuex _history-module.js_) in order to provide undo and redo of operations.
 This is done by providing an Object to the _saveState()_ action. The signature of this object is:
 
-```
+```javascript
 {
     undo() {
         // ... code that restores a state to the original
@@ -18,7 +18,7 @@ It is good to understand that the undo/redo for an action should be considered s
 
 That's why undo/redo handlers should either work on variables in a local scope, or on the Vuex store when mutating store properties. When relying on store state and getters, be sure to cache their values in the local scope to avoid conflicts (for instance in below example we cache _instrumentIndex_ and _oscillatorIndex_ as they are used by the undo/redo methods to update a specific oscillator for a specific instrument. As these indices can change during the application lifetime before the undo/redo handler fires, this could lead to the wrong instrument being updated.
 
-```
+```javascript
 update( propertyName, newValue ) {
     // cache the existing values of the property value we are about to mutate...
     const originalValue = this.getterForExistingValue;
