@@ -8,6 +8,8 @@ The Webpack configuration of the Tiny Player build is located in _./webpack.conf
 
 The current status of the Tiny Player is that it can load and play back songs reusing all of Efflux' audio capabilities. It is however still quite large in filesize and further optimizations will be done to minimize the total output size.
 
+The file size is currently impacted by https://github.com/igorski/efflux-tracker/issues/54 (though that part is loaded asynchronously when needed).
+
 ## Building the Tiny Player
 
 Simply execute the following command from the repository root (after having resolved all NPM dependencies) :
@@ -24,7 +26,7 @@ The eTiny Object exposes the following methods:
 
 ```
 window.eTiny = {
-    l: function( xtkObject, optHandler ),
+    l: function( xtkObject, optHandler, optAudioContext ),
     p: function(),
     s: function(),
     on: function( eventObject ),
@@ -32,9 +34,11 @@ window.eTiny = {
     a: function()
 };
 ```
-**l** _(load)_ : is invoked with the definition of an .XTK song, either as an Object or stringified JSON. This should be called directly after a user interaction event (such as a click) as this will initialize the _audioContext_ on demand, the reason being that automatic audio playback is disabled on certain browsers / devices as the generation of noise should be user initiated. It is your responsibility to fetch / create the .XTK content outside of the Tiny Player. Apart from creating the _audioContext_, this method will generate the audio events and setup the instruments and modules for playback. Boolean result / logged Error will indicate whether the player is ready for playback. The only reason for failure would be audio playback not being supported in the environment, or given .XTK song being invalid.
+**l** _(load)_ : is invoked with the definition of an .XTK song, either as an Object or stringified JSON. It is your responsibility to fetch / create the .XTK content outside of the Tiny Player. This method will generate the audio events and setup the instruments and modules for playback. Boolean result / logged Error will indicate whether the player is ready for playback. The only reason for failure would be audio playback not being supported in the environment, or given .XTK song being invalid.
 
-This method also accepts an optional secondary argument _optHandler_ which is a function that is invoked whenever the sequencer encounters an _external event_ instruction (defined by code _XE_). The callback will receive an Object structure _{ c: number, t: number }_ where _c_ is an 8-bit value (_0x00_-_0xFF_ range) defined for the _XE_ event and _t_ is the offset (in seconds) of the event relative to the song start. It's up to you to map these values to a meaningful action. You can use this to sync an event to the sequence of your song, timed at the sample level.
+The method accepts an optional secondary argument _optHandler_ which is a function that is invoked whenever the sequencer encounters an _external event_ instruction (defined by code _XE_). The callback will receive an Object structure _{ c: number, t: number }_ where _c_ is an 8-bit value (_0x00_-_0xFF_ range) defined for the _XE_ event and _t_ is the offset (in seconds) of the event relative to the song start. It's up to you to map these values to a meaningful action. You can use this to sync an event to the sequence of your song, timed at the sample level.
+
+The third argument is an optional AudioContext instance. When supplied, this AudioContext should not be in suspended state (e.g. initialized after a user interaction event as otherwise audio will be muted depending on browser / device). When null, the AudioContext will be created automatically, though note that for reasons mentioned above, this method should be called directly on a user interaction (e.g. button click).
 
 **p** _(play)_  : starts playback of the song.
 
