@@ -66,3 +66,17 @@ The third argument is an optional AudioContext instance. When supplied, this Aud
 **off** _(noteOff)_ : stops playing note started with _on()_. Argument is the Object generated and returned by _on()_.
 
 **a** _(audioContext)_ : retrieve the generated AudioContext. This can be used in case you want to hook into the audio (for instance: to create an audio visualizer).
+
+## Testing Tiny player
+
+Build the Tiny player as described above. Embed the generated script into a web page, open it and open the dev console. The easiest way to get a test song is to copy the contents of `01_omf2097.json` to the clipboard. In the dev console:
+
+```javascript
+const songData = <PASTE_CLIPBOARD_CONTENTS>;
+```
+
+Now 
+
+```javascript
+eTiny.l( songData ).then(() => eTiny.p() );
+```
