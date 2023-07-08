@@ -77,7 +77,7 @@ Build the Tiny player as described above. Embed the generated script into a web 
 const songData = <PASTE_CLIPBOARD_CONTENTS>;
 ```
 
-Now 
+And then: 
 
 ```javascript
 eTiny.l( songData ).then(() => eTiny.p() );
