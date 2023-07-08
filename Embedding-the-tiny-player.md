@@ -1,14 +1,16 @@
 The Efflux Tiny Player can be used to play back an Efflux song using a lightweight, headless JavaScript API which can be embedded in a web page or used in demos. The Tiny Player reuses the same code as the full blown Efflux application to ensure songs and instruments sound the same, have the same features and remain in sync whenever updates occur.
 
-The Tiny Player is aimed to be as small as possible and while it reuses the same code as Efflux itself, it does not include Vue nor its reactivity model. Error messages are also kept to a bare minimum. Efforts to squeeze every last byte out of the package are welcomed, but should not come at the expense of readability and maintainability of the shared code. Keep in mind that maintainable inline Tiny Player code can be written while still being minified through the build process. Import used functions instead of entire namespaces to benefit from tree shaking. If your target environment supports it, transpilation to ES5 can be omitted, meaning no polyfills are added, greatly reducing the output file size.
+The Tiny Player is aimed to be as small as possible and while it reuses the same code as Efflux itself, it does not include Vue nor its reactivity model. Error messages are also kept to a bare minimum. Efforts to squeeze every last byte out of the package are welcomed, but should not come at the expense of readability and maintainability of the shared code. Keep in mind that maintainable inline Tiny Player code can be written while still being minified through the build process. Import used functions instead of entire namespaces to benefit from tree shaking. If your target environment is controlled you can change transpilation settings, meaning no polyfills are added, greatly reducing the output file size.
 
-The Webpack configuration of the Tiny Player build is located in `./vite.config.tiny.js`.
+The build configuration of the Tiny Player build is located in `./vite.config.tiny.js`.
 
 ## Tiny Player is still under development
 
 The current status of the Tiny Player is that it can load and play back songs reusing all of Efflux' audio capabilities. It is however still quite large in file size and further optimizations will be done to minimize the total output size. Current size gZipped is 94.82 Kb.
 
 The file size is currently impacted by https://github.com/igorski/efflux-tracker/issues/54 (though it can be omitted by uncommenting the `rollupOptions.externals`-definition, bringing down the size to 26.31 Kb gZipped.
+
+Those of the demo scene may have success with using "PNG-style" compression algorithms to shrink down the size of both the Tiny Player as well as the song, given that an Efflux song was used within a 64 Kb WebGL demo.
 
 ## Building the Tiny Player
 
